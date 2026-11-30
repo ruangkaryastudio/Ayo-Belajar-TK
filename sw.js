@@ -1,4 +1,4 @@
-const CACHE_NAME = 'belajar-tka-v5';
+const CACHE_NAME = 'belajar-tka-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
