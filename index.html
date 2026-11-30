@@ -319,20 +319,6 @@ button {
   letter-spacing: 0.5px;
 }
 
-.logo .badge {
-  margin: 8px 0 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #ffcf33;
-  color: #4a3200;
-  padding: 5px 16px;
-  border-radius: 99px;
-  font-size: 14px;
-  font-weight: 700;
-  box-shadow: 0 3px 0 #d9a400;
-}
-
 .tabs {
   display: flex;
   gap: 8px;
@@ -762,24 +748,12 @@ button {
     opacity: 0;
   }
 }
-
-.status-pill {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 6px 14px;
-  border-radius: 99px;
-  background: rgba(255,255,255,0.88);
-  color: #34285c;
-  font-size: 13px;
-  box-shadow: 0 3px 0 rgba(0,0,0,0.12);
-}
 </style>
 </head>
 <body>
 
 <!-- Dekorasi Alam Cerah untuk Anak-Anak -->
 <div class="scenery">
-  <!-- Pelangi Ceria -->
   <svg class="rainbow" viewBox="0 0 200 100">
     <path d="M10,100 A90,90 0 0,1 190,100" fill="none" stroke="#ff6b6b" stroke-width="10"/>
     <path d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="#fcc419" stroke-width="10"/>
@@ -787,7 +761,6 @@ button {
     <path d="M40,100 A60,60 0 0,1 160,100" fill="none" stroke="#339af0" stroke-width="10"/>
   </svg>
 
-  <!-- Balon Udara -->
   <svg class="balloon" viewBox="0 0 80 110">
     <path d="M40,8 C18,8 8,26 8,44 C8,62 24,74 30,82 L50,82 C56,74 72,62 72,44 C72,26 62,8 40,8 Z" fill="#ff6b6b"/>
     <path d="M40,8 C28,8 22,26 22,44 C22,62 31,74 35,82 L45,82 C49,74 58,62 58,44 C58,26 52,8 40,8 Z" fill="#ffd43b"/>
@@ -796,7 +769,6 @@ button {
     <rect x="31" y="92" width="18" height="12" rx="3" fill="#d97706"/>
   </svg>
 
-  <!-- Matahari Tersenyum -->
   <svg class="sun" viewBox="0 0 100 100">
     <g fill="#ffd43b" stroke="#fab005" stroke-width="2">
       <circle cx="50" cy="50" r="28"/>
@@ -814,7 +786,6 @@ button {
     <path d="M 41 55 Q 50 63 59 55" stroke="#5c3c00" stroke-width="3" fill="none" stroke-linecap="round"/>
   </svg>
 
-  <!-- Awan SVG Lucu -->
   <svg class="cloud c1" viewBox="0 0 120 60">
     <path d="M25,50 H95 A18,18 0 0,0 95,14 A24,24 0 0,0 50,10 A20,20 0 0,0 25,50 Z" fill="#ffffff"/>
   </svg>
@@ -825,27 +796,20 @@ button {
     <path d="M25,50 H95 A18,18 0 0,0 95,14 A24,24 0 0,0 50,10 A20,20 0 0,0 25,50 Z" fill="#ffffff"/>
   </svg>
 
-  <!-- Helikopter Kartun Melintas -->
   <svg class="helicopter" viewBox="0 0 110 65">
-    <!-- Baling-baling Atas Berputar -->
     <rect x="45" y="14" width="6" height="8" rx="2" fill="#495057"/>
     <rect class="heli-rotor" x="12" y="11" width="72" height="5" rx="2.5" fill="#ffd43b"/>
-    <!-- Ekor & Baling-baling Belakang -->
     <path d="M26,33 L6,26 L6,38 L26,41 Z" fill="#ff6b6b"/>
     <circle cx="7" cy="32" r="7" fill="none" stroke="#ffd43b" stroke-width="2.5" stroke-dasharray="6 4"/>
-    <!-- Badan Helikopter -->
     <rect x="24" y="21" width="52" height="28" rx="14" fill="#ff6b6b"/>
     <path d="M24,36 H76 V38 A11,11 0 0,1 65,49 H35 A11,11 0 0,1 24,38 Z" fill="#fa5252"/>
-    <!-- Kaca Kokpit -->
     <path d="M52,24 H64 A10,10 0 0,1 73,34 V36 H52 Z" fill="#a5d8ff"/>
     <path d="M55,26 H62 L57,34 H55 Z" fill="#ffffff" opacity="0.6"/>
-    <!-- Kaki Pendarat (Skid) -->
     <line x1="38" y1="49" x2="36" y2="56" stroke="#495057" stroke-width="3" stroke-linecap="round"/>
     <line x1="62" y1="49" x2="64" y2="56" stroke="#495057" stroke-width="3" stroke-linecap="round"/>
     <path d="M26,56 H74 Q78,56 80,53" fill="none" stroke="#495057" stroke-width="3.5" stroke-linecap="round"/>
   </svg>
 
-  <!-- Bukit Rumput, Pagar Kayu & Pohon Rindang -->
   <div class="hill-back"></div>
   <div class="hill-front"></div>
   <div class="landscape-props">
@@ -913,7 +877,6 @@ const SHARED_AUDIO = new Audio();
 let audioUnlocked = false;
 let speakReqId = 0;
 
-// Kamus ID klip audio lokal -> Teks fallback jika file .wav/.mp3 belum dibuat
 const VOICE_LINES = {
   halo: 'Halo adik-adik! Aku Kak Owi. Ayo kita belajar bersama dengan gembira!',
   semangat: 'Halo! Ayo semangat belajar ya!',
@@ -1136,32 +1099,22 @@ function sayThen(ids, cb) {
 function owlSVG(mood = '') {
   return `
   <svg class="owl-svg ${mood}" viewBox="0 0 120 120" onclick="saySeq(['semangat'])">
-    <!-- Telinga -->
     <polygon points="28,36 22,12 46,26" fill="#7950f2"/>
     <polygon points="92,36 98,12 74,26" fill="#7950f2"/>
-    <!-- Badan -->
     <ellipse cx="60" cy="68" rx="40" ry="42" fill="#845ef7"/>
-    <!-- Perut -->
     <ellipse cx="60" cy="78" rx="26" ry="26" fill="#fff3bf"/>
-    <!-- Motif Bulu Perut -->
     <path d="M48,70 Q53,75 58,70 M62,70 Q67,75 72,70 M54,82 Q60,87 66,82" stroke="#f08c00" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <!-- Sayap -->
     <ellipse cx="20" cy="70" rx="9" ry="22" transform="rotate(14 20 70)" fill="#6741d9"/>
     <ellipse cx="100" cy="70" rx="9" ry="22" transform="rotate(-14 100 70)" fill="#6741d9"/>
-    <!-- Lingkar Mata -->
     <circle cx="44" cy="48" r="16" fill="#ffffff"/>
     <circle cx="76" cy="48" r="16" fill="#ffffff"/>
-    <!-- Bola Mata -->
     <circle cx="46" cy="48" r="8" fill="#212529"/>
     <circle cx="74" cy="48" r="8" fill="#212529"/>
     <circle cx="48" cy="45" r="3" fill="#ffffff"/>
     <circle cx="76" cy="45" r="3" fill="#ffffff"/>
-    <!-- Paruh -->
     <polygon points="54,56 66,56 60,67" fill="#ff922b"/>
-    <!-- Pipi Merona -->
     <ellipse cx="32" cy="58" rx="5" ry="3" fill="#ff8787" opacity="0.75"/>
     <ellipse cx="88" cy="58" rx="5" ry="3" fill="#ff8787" opacity="0.75"/>
-    <!-- Kaki -->
     <path d="M44,108 L44,114 M40,113 L48,113 M76,108 L76,114 M72,113 L80,113" stroke="#ff922b" stroke-width="4" stroke-linecap="round"/>
   </svg>`;
 }
@@ -1213,23 +1166,23 @@ const HARAKAT_CARDS = [
 
 const TOPICS = [
   {sem:1, tag:'Topik 1', n:'Aku Istimewa', s:'I Am Special', ic:'🌟', c:'#ff7a59', d:'#c24d2f',
-   types:['emo','count','vokal','tulis','tambah','count','tulis'], trace:['A','I','U','E','O'], pool:['⭐','🎈','🍎','🧸']},
+   types:['emo','count','vokal','tulis','tambah','pick_count','find_letter','tulis'], trace:['A','I','U','E','O'], pool:['⭐','🎈','🍎','🧸']},
   {sem:1, tag:'Topik 2', n:'Rumahku Penuh Cinta', s:'Home Full of Love', ic:'🏠', c:'#e85d9a', d:'#a93268',
-   types:['initial','missing','vokal','tulis','count','tambah','tulis'], trace:['A','I','U'], pool:['❤️','🏠','🌷'], words:['Ayah','Ibu','Apel','Ikan']},
+   types:['initial','word_pic','missing','vokal','tulis','count','tambah','tulis'], trace:['A','I','U'], pool:['❤️','🏠','🌷'], words:['Ayah','Ibu','Apel','Ikan']},
   {sem:1, tag:'Topik 3', n:'Teman yang Peduli', s:'Friends Who Cares', ic:'🤝', c:'#2bb673', d:'#1b8553',
-   types:['count','initial','emo','tulis','tambah','missing','tulis'], trace:['1','2','3','4','5'], pool:['👧','👦','⭐'], words:['Teman','Sapi','Bola','Kucing']},
+   types:['count','initial','word_pic','emo','tulis','tambah','pick_count','tulis'], trace:['1','2','3','4','5'], pool:['👧','👦','⭐'], words:['Teman','Sapi','Bola','Kucing']},
   {sem:1, tag:'Topik 4', n:'Ayo Bergerak', s:'On The Moves', ic:'🚗', c:'#3b82f6', d:'#2559b0',
-   types:['count','initial','missing','tulis','tambah','kurang','tulis'], trace:['1','2','3','4','5'], pool:['🚗','🚌','🚂'], words:['Mobil','Bus','Kereta']},
+   types:['count','initial','word_pic','missing','tulis','tambah','kurang','tulis'], trace:['1','2','3','4','5'], pool:['🚗','🚌','🚂'], words:['Mobil','Bus','Kereta']},
   {sem:2, tag:'Topik 1', n:'Alam Semesta Ajaib', s:'My Wonderful Universe', ic:'🌙', c:'#6c5ce7', d:'#4834b8',
-   types:['count','initial','tulis','vokal','tambah','initial','tulis'], trace:['B','M','A','1','2'], pool:['⭐','🌙','☁️'], words:['Bintang','Bulan','Matahari','Awan']},
+   types:['count','initial','word_pic','tulis','find_letter','tambah','pick_count','tulis'], trace:['B','M','A','1','2'], pool:['⭐','🌙','☁️'], words:['Bintang','Bulan','Matahari','Awan']},
   {sem:2, tag:'Topik 2', n:'Tanaman Tumbuh', s:'Growing Plants, Growing Life', ic:'🌱', c:'#7cb518', d:'#527a0f',
-   types:['count','initial','tulis','emo','kurang','missing','tulis'], trace:['P','D','A','3','4'], pool:['🌷','🌱','💧'], words:['Pohon','Bunga','Daun','Air']},
+   types:['count','initial','word_pic','tulis','emo','kurang','missing','tulis'], trace:['P','D','A','3','4'], pool:['🌷','🌱','💧'], words:['Pohon','Bunga','Daun','Air']},
   {sem:2, tag:'Topik 3', n:'Kemah Ramadan', s:'Ramadan Camp', ic:'🕌', c:'#f59f00', d:'#b07100',
-   types:['count','initial','tulis','vokal','tambah','missing','tulis'], trace:['M','L','K','5','1'], pool:['🌙','⭐','🪙'], words:['Masjid','Lentera','Koin','Bulan']},
+   types:['count','initial','word_pic','tulis','find_letter','tambah','pick_count','tulis'], trace:['M','L','K','5','1'], pool:['🌙','⭐','🪙'], words:['Masjid','Lentera','Koin','Bulan']},
   {sem:2, tag:'Topik 4', n:'Bumi Bersih & Bahagia', s:'My Clean And Happy Earth', ic:'🌍', c:'#12b5cb', d:'#0b8394',
-   types:['count','initial','tulis','emo','kurang','tambah','tulis'], trace:['S','B','A','2','3'], pool:['🗑️','♻️','🌍'], words:['Sampah','Botol','Bumi','Air']},
+   types:['count','initial','word_pic','tulis','emo','kurang','tambah','tulis'], trace:['S','B','A','2','3'], pool:['🗑️','♻️','🌍'], words:['Sampah','Botol','Bumi','Air']},
   {sem:3, tag:'Bab 1', n:'Huruf Hijaiyah', s:'Mengenal Alif sampai Ro', ic:'📖', c:'#2bb673', d:'#1b8553',
-   types:['hij_tebak','hij_tulis','hij_tebak','hij_tulis','hij_tebak','hij_tulis','hij_tebak']},
+   types:['hij_tebak','hij_tulis','hij_nama','hij_tebak','hij_tulis','hij_nama','hij_tebak']},
   {sem:3, tag:'Bab 2', n:'Harakat Dasar', s:'Fathah, Kasrah, Dhomah', ic:'🕌', c:'#6c5ce7', d:'#4834b8',
    types:['har_baca','har_jenis','har_baca','har_jenis','har_baca','har_jenis','har_baca']}
 ];
@@ -1241,30 +1194,31 @@ function setSem(n) {
   home();
 }
 
-/* ====== PEMBUAT SOAL ====== */
+/* ====== PEMBUAT OPSI & GENERATOR SOAL DINAMIS ====== */
 function opts3(correct, universe, cls = '') {
   const wrong = shuf(universe.filter(x => x !== correct)).slice(0, 2);
   return shuf([correct, ...wrong]).map(v => ({ h: String(v), v, cls }));
 }
 
-function pickUnique(arr, used, prefix) {
-  const unused = arr.filter(item => {
-    const key = Array.isArray(item) ? item[1] : (typeof item === 'object' ? (item.ch || item.glyph) : item);
-    return !used.has(prefix + ':' + key);
+function pickUnique(arr, used, prefix, prevSet = new Set()) {
+  const keyOf = item => Array.isArray(item) ? item[1] : (typeof item === 'object' ? (item.ch || item.glyph) : item);
+  const fresh = arr.filter(item => {
+    const k = prefix + ':' + keyOf(item);
+    return !used.has(k) && !prevSet.has(k);
   });
+  const unused = fresh.length ? fresh : arr.filter(item => !used.has(prefix + ':' + keyOf(item)));
   const chosen = unused.length ? pick(unused) : pick(arr);
-  const key = Array.isArray(chosen) ? chosen[1] : (typeof chosen === 'object' ? (chosen.ch || chosen.glyph) : chosen);
-  used.add(prefix + ':' + key);
+  used.add(prefix + ':' + keyOf(chosen));
   return chosen;
 }
 
 const GEN = {
-  count(t, used) {
+  count(t, used, prev) {
     let n = 1 + rnd(5), e = pick(t.pool);
-    for (let k = 0; k < 10; k++) {
+    for (let k = 0; k < 12; k++) {
       n = 1 + rnd(5);
       e = pick(t.pool);
-      if (!used.has(`count:${n}:${e}`)) break;
+      if (!used.has(`count:${n}:${e}`) && !prev.has(`count:${n}:${e}`)) break;
     }
     used.add(`count:${n}:${e}`);
     return {
@@ -1276,8 +1230,21 @@ const GEN = {
       winIds: ['ada', `num_${n}`]
     };
   },
-  missing(t, used) {
-    const k = pickUnique([0,1,2,3,4], used, 'missing');
+  pick_count(t, used, prev) {
+    const n = pickUnique([1,2,3,4,5], used, 'pick_count', prev);
+    const e = pick(t.pool);
+    const wrong = shuf([1,2,3,4,5].filter(x => x !== n)).slice(0, 2);
+    return {
+      text: `Mana kotak yang berisi ${n} gambar?`,
+      sayIds: ['ada', `num_${n}`],
+      show: `<span style="font-size:44px;font-weight:700">${n} ${e}</span>`,
+      opts: shuf([n, ...wrong]).map(v => ({ h: e.repeat(v), v, cls: 'txt-opt' })),
+      ans: n,
+      winIds: ['ada', `num_${n}`]
+    };
+  },
+  missing(t, used, prev) {
+    const k = pickUnique([0,1,2,3,4], used, 'missing', prev);
     const seq = [1,2,3,4,5];
     return {
       text: 'Angka berapa yang hilang?',
@@ -1288,9 +1255,9 @@ const GEN = {
       winIds: ['angka', `num_${seq[k]}`]
     };
   },
-  vokal(t, used) {
+  vokal(t, used, prev) {
     const V = ['A','I','U','E','O'], C = ['B','K','M','S','T','L','P'];
-    const a = pickUnique(V, used, 'vokal');
+    const a = pickUnique(V, used, 'vokal', prev);
     return {
       text: 'Mana yang huruf vokal?',
       sayIds: ['q_vokal'],
@@ -1300,9 +1267,21 @@ const GEN = {
       winIds: ['huruf', `let_${a}`]
     };
   },
-  initial(t, used) {
+  find_letter(t, used, prev) {
+    const letters = [...new Set(t.trace.filter(x => /[A-Z]/.test(x)).concat(['A','I','U','E','O']))];
+    const a = pickUnique(letters, used, 'find_letter', prev);
+    return {
+      text: `Mana huruf "${a}"?`,
+      sayIds: ['huruf', `let_${a}`],
+      show: '🔠',
+      opts: opts3(a, letters),
+      ans: a,
+      winIds: ['hebat_ini_huruf', `let_${a}`]
+    };
+  },
+  initial(t, used, prev) {
     const list = WORDS.filter(w => t.words.includes(w[1]));
-    const w = pickUnique(list, used, 'initial');
+    const w = pickUnique(list, used, 'initial', prev);
     const L = [...new Set(WORDS.map(x => x[2]))];
     return {
       text: `${w[1]}. ${w[1]} dimulai dari huruf apa?`,
@@ -1313,12 +1292,25 @@ const GEN = {
       winIds: [`w_${w[1]}`, 'dimulai_huruf', `let_${w[2]}`]
     };
   },
-  tambah(t, used) {
+  word_pic(t, used, prev) {
+    const list = WORDS.filter(w => t.words.includes(w[1]));
+    const w = pickUnique(list, used, 'word_pic', prev);
+    const others = shuf(WORDS.filter(x => x[1] !== w[1])).slice(0, 2);
+    return {
+      text: `Mana gambar "${w[1]}"?`,
+      sayIds: [`w_${w[1]}`],
+      show: `<span style="font-size:36px;font-weight:700">${w[1]}</span>`,
+      opts: shuf([w, ...others]).map(x => ({ h: x[0], v: x[1] })),
+      ans: w[1],
+      winIds: [`w_${w[1]}`]
+    };
+  },
+  tambah(t, used, prev) {
     let a = 1 + rnd(3), b = 1 + rnd(Math.min(3, 5 - a)), e = pick(t.pool);
-    for (let k = 0; k < 10; k++) {
+    for (let k = 0; k < 12; k++) {
       a = 1 + rnd(3);
       b = 1 + rnd(Math.min(3, 5 - a));
-      if (!used.has(`tambah:${a}+${b}`)) break;
+      if (!used.has(`tambah:${a}+${b}`) && !prev.has(`tambah:${a}+${b}`)) break;
     }
     used.add(`tambah:${a}+${b}`);
     return {
@@ -1330,12 +1322,12 @@ const GEN = {
       winIds: [`num_${a}`, 'tambah', `num_${b}`, 'sama_dengan', `num_${a + b}`]
     };
   },
-  kurang(t, used) {
+  kurang(t, used, prev) {
     let a = 2 + rnd(4), b = 1 + rnd(a - 1), e = pick(t.pool);
-    for (let k = 0; k < 10; k++) {
+    for (let k = 0; k < 12; k++) {
       a = 2 + rnd(4);
       b = 1 + rnd(a - 1);
-      if (!used.has(`kurang:${a}-${b}`)) break;
+      if (!used.has(`kurang:${a}-${b}`) && !prev.has(`kurang:${a}-${b}`)) break;
     }
     used.add(`kurang:${a}-${b}`);
     return {
@@ -1347,8 +1339,8 @@ const GEN = {
       winIds: [`num_${a}`, 'kurang', `num_${b}`, 'sisa', `num_${a - b}`]
     };
   },
-  tulis(t, used) {
-    const c = pickUnique(t.trace, used, 'tulis'), isNum = /\d/.test(c);
+  tulis(t, used, prev) {
+    const c = pickUnique(t.trace, used, 'tulis', prev), isNum = /\d/.test(c);
     return {
       text: `Ayo tebalkan ${isNum ? 'angka' : 'huruf'} ${c}`,
       sayIds: [isNum ? 'q_tulis_angka' : 'q_tulis_huruf', isNum ? `num_${c}` : `let_${c}`],
@@ -1357,8 +1349,8 @@ const GEN = {
       winIds: [isNum ? 'hebat_ini_angka' : 'hebat_ini_huruf', isNum ? `num_${c}` : `let_${c}`]
     };
   },
-  emo(t, used) {
-    const e = pickUnique(EMO, used, 'emo');
+  emo(t, used, prev) {
+    const e = pickUnique(EMO, used, 'emo', prev);
     return {
       text: `Mana wajah yang ${e[1]}?`,
       sayIds: ['q_emo', `emo_${e[1]}`],
@@ -1368,8 +1360,8 @@ const GEN = {
       winIds: ['ini_wajah', `emo_${e[1]}`]
     };
   },
-  hij_tebak(t, used) {
-    const item = pickUnique(HIJAIYAH, used, 'hij_tebak');
+  hij_tebak(t, used, prev) {
+    const item = pickUnique(HIJAIYAH, used, 'hij_tebak', prev);
     return {
       text: `Mana huruf hijaiyah "${item.name}"?`,
       sayIds: ['q_hijaiyah', item.id],
@@ -1379,8 +1371,19 @@ const GEN = {
       winIds: ['hebat_ini_hijaiyah', item.id]
     };
   },
-  hij_tulis(t, used) {
-    const item = pickUnique(HIJAIYAH, used, 'hij_tulis');
+  hij_nama(t, used, prev) {
+    const item = pickUnique(HIJAIYAH, used, 'hij_nama', prev);
+    return {
+      text: 'Apa nama huruf hijaiyah ini?',
+      sayIds: ['huruf'],
+      show: `<span class="big arab">${item.ch}</span>`,
+      opts: opts3(item.name, HIJAIYAH.map(x => x.name), 'txt-opt'),
+      ans: item.name,
+      winIds: ['hebat_ini_hijaiyah', item.id]
+    };
+  },
+  hij_tulis(t, used, prev) {
+    const item = pickUnique(HIJAIYAH, used, 'hij_tulis', prev);
     return {
       text: `Ayo tebalkan huruf hijaiyah "${item.name}"`,
       sayIds: ['q_tulis_hijaiyah', item.id],
@@ -1390,8 +1393,8 @@ const GEN = {
       winIds: ['hebat_ini_hijaiyah', item.id]
     };
   },
-  har_baca(t, used) {
-    const card = pickUnique(HARAKAT_CARDS, used, 'har_baca');
+  har_baca(t, used, prev) {
+    const card = pickUnique(HARAKAT_CARDS, used, 'har_baca', prev);
     const sameBase = HARAKAT_CARDS.filter(x => x.glyph[0] === card.glyph[0] && x.read !== card.read).map(x => x.read);
     const wrong = shuf(sameBase).slice(0, 2);
     return {
@@ -1403,8 +1406,8 @@ const GEN = {
       winIds: ['bacaannya', card.sylId]
     };
   },
-  har_jenis(t, used) {
-    const card = pickUnique(HARAKAT_CARDS, used, 'har_jenis');
+  har_jenis(t, used, prev) {
+    const card = pickUnique(HARAKAT_CARDS, used, 'har_jenis', prev);
     return {
       text: 'Tanda baca apakah yang ada di huruf ini?',
       sayIds: ['q_harakat_jenis'],
@@ -1416,9 +1419,21 @@ const GEN = {
   }
 };
 
-function build(t) {
+function build(t, topicIdx) {
+  const storeKey = `prev_qs_${topicIdx}`;
+  let prevSet = new Set();
+  try {
+    prevSet = new Set(JSON.parse(localStorage.getItem(storeKey) || '[]'));
+  } catch (e) {}
+
   const used = new Set();
-  return t.types.map(k => GEN[k](t, used));
+  const chosenTypes = shuf(t.types).slice(0, 7);
+  const qs = chosenTypes.map(k => GEN[k](t, used, prevSet));
+
+  try {
+    localStorage.setItem(storeKey, JSON.stringify([...used]));
+  } catch (e) {}
+  return qs;
 }
 
 /* ====== TAMPILAN MENU & KUIS ====== */
@@ -1433,7 +1448,6 @@ function home() {
         ${owlSVG()}
       </div>
       <h1>Belajar Seru<br>TK A</h1>
-      <div class="badge">✨ Sentra Readiness ✨</div>
     </div>
     <div class="tabs">
       <button class="tab ${SEM === 1 ? 'on' : ''}" onclick="setSem(1)">Semester 1</button>
@@ -1458,7 +1472,7 @@ function start(i) {
   welcomePlayed = true;
   unlockSharedAudio();
   playSfx('pop');
-  const qs = build(TOPICS[i]);
+  const qs = build(TOPICS[i], i);
   S = { t: i, qs, i: 0, ok: 0, first: true };
   ask();
 }
@@ -1661,7 +1675,6 @@ function fin() {
   burst($('.stars'));
 }
 
-// Daftarkan Service Worker agar aplikasi & seluruh file audio tersimpan offline di HP/Browser
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
